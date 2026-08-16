@@ -24,12 +24,20 @@ services:
     #   - "8080:80" # Comentado para o proxy do Coolify gerenciar o roteamento
     environment:
       MW_DB_SERVER: database
-      MW_DB_NAME: ${DB_NAME:-my_wiki}
-      MW_DB_USER: ${DB_USER:-wikiuser}
-      MW_DB_PASSWORD: ${DB_PASSWORD:-example_password}
+      MW_DB_NAME: ${DB_NAME}
+      MW_DB_USER: ${DB_USER}
+      MW_DB_PASSWORD: ${DB_PASSWORD}
+      MW_SECRET_KEY: ${MW_SECRET_KEY}
+      MW_UPGRADE_KEY: ${MW_UPGRADE_KEY}
+      MW_SITE_NAME: ${MW_SITE_NAME}
+      MW_SERVER: ${MW_SERVER}
+      MW_EMERGENCY_CONTACT: ${MW_EMERGENCY_CONTACT}
+      MW_DB_PREFIX: ${MW_DB_PREFIX}
+      MW_LANGUAGE_CODE: ${MW_LANGUAGE_CODE}
+      MW_TIMEZONE: ${MW_TIMEZONE}
+      MW_DEFAULT_SKIN: ${MW_DEFAULT_SKIN}
     volumes:
-      # Uncomment after finishing initial setup via web UI:
-      # - ./LocalSettings.php:/var/www/html/LocalSettings.php
+      - ./LocalSettings.php:/var/www/html/LocalSettings.php
       - mw_images:/var/www/html/images
     depends_on:
       database:
