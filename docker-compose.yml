@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  database:
+    image: mariadb:10.11
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root_password_change_me}
+      MYSQL_DATABASE: ${DB_NAME:-my_wiki}
+      MYSQL_USER: ${DB_USER:-wikiuser}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-example_password}
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mariadb-admin", "ping", "-h", "localhost", "-u", "root", "-p${DB_ROOT_PASSWORD:-root_password_change_me}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  mediawiki:
+    image: mediawiki:stable
+    restart: always
+    # ports:
+    #   - "8080:80" # Comentado para o proxy do Coolify gerenciar o roteamento
+    environment:
+      MW_DB_SERVER: database
+      MW_DB_NAME: ${DB_NAME:-my_wiki}
+      MW_DB_USER: ${DB_USER:-wikiuser}
+      MW_DB_PASSWORD: ${DB_PASSWORD:-example_password}
+    volumes:
+      # Uncomment after finishing initial setup via web UI:
+      # - ./LocalSettings.php:/var/www/html/LocalSettings.php
+      - mw_images:/var/www/html/images
+    depends_on:
+      database:
+        condition: service_healthy
+
+volumes:
+  db_data:
+  mw_images:
